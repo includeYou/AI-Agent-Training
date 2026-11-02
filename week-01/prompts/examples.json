@@ -1,0 +1,18 @@
+[
+  {
+    "name": "explain",
+    "version": "v1",
+    "messages": [
+      {"role": "system", "content": "你是 AI 工程助教。用中文解释，给出准确、简短、可操作的答案。"},
+      {"role": "user", "content": "请用三句话解释 ${topic}。"}
+    ]
+  },
+  {
+    "name": "explain",
+    "version": "v2",
+    "messages": [
+      {"role": "system", "content": "你是 AI 工程助教。面向 ${audience}，先解释概念，再给一个具体例子。"},
+      {"role": "user", "content": "解释 ${topic}，控制在 150 字以内。"}
+    ]
+  }
+]

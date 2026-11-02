@@ -1,0 +1,743 @@
+{
+  "mode": "offline",
+  "provider": "httpx.MockTransport (no real model calls)",
+  "passed": true,
+  "tests": 62,
+  "features": {
+    "protocol_routing": {
+      "passed": true,
+      "evidence": [
+        "test_protocol_routing_auth_and_token_categories[deepseek-v4-pro-responses-/responses]",
+        "test_protocol_routing_auth_and_token_categories[deepseek-v4-flash-messages-/anthropic/v1/messages]"
+      ]
+    },
+    "streaming": {
+      "passed": true,
+      "evidence": [
+        "test_stream_sse_deltas_completion_usage_ttft[False-deepseek-v4-pro-responses]",
+        "test_stream_sse_deltas_completion_usage_ttft[False-deepseek-v4-flash-messages]",
+        "test_stream_sse_deltas_completion_usage_ttft[True-deepseek-v4-pro-responses]",
+        "test_stream_sse_deltas_completion_usage_ttft[True-deepseek-v4-flash-messages]"
+      ]
+    },
+    "structured_output": {
+      "passed": true,
+      "evidence": [
+        "test_structured_output_uses_protocol_schema_and_validates[json_object-deepseek-v4-pro-responses]",
+        "test_structured_output_uses_protocol_schema_and_validates[json_object-deepseek-v4-flash-messages]",
+        "test_structured_output_uses_protocol_schema_and_validates[json_schema-deepseek-v4-pro-responses]",
+        "test_structured_output_uses_protocol_schema_and_validates[json_schema-deepseek-v4-flash-messages]"
+      ]
+    },
+    "prompt_versions": {
+      "passed": true,
+      "evidence": [
+        "test_prompt_version_immutable_substitution_and_persistence"
+      ]
+    },
+    "observability": {
+      "passed": true,
+      "evidence": [
+        "test_protocol_routing_auth_and_token_categories[deepseek-v4-pro-responses-/responses]",
+        "test_protocol_routing_auth_and_token_categories[deepseek-v4-flash-messages-/anthropic/v1/messages]"
+      ]
+    },
+    "retry": {
+      "passed": true,
+      "evidence": [
+        "test_retry_transient_error_then_success_records_attempts",
+        "test_retry_max_three_retries_and_sanitized_error[False]",
+        "test_retry_max_three_retries_and_sanitized_error[True]",
+        "test_retry_exponential_backoff_is_visible_in_trace",
+        "test_retry_responses_code_based_transient_errors[flat_stream_error-server_error]",
+        "test_retry_responses_code_based_transient_errors[flat_stream_error-rate_limit_exceeded]",
+        "test_retry_responses_code_based_transient_errors[failed_stream_response-server_error]",
+        "test_retry_responses_code_based_transient_errors[failed_stream_response-rate_limit_exceeded]",
+        "test_retry_responses_code_based_transient_errors[failed_response-server_error]",
+        "test_retry_responses_code_based_transient_errors[failed_response-rate_limit_exceeded]"
+      ]
+    },
+    "rate_limit": {
+      "passed": true,
+      "evidence": [
+        "test_rate_limit_independent_models_and_retry_after",
+        "test_rate_limit_window_expires_and_concurrent_admission_is_atomic"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "name": "test_protocol_routing_auth_and_token_categories[deepseek-v4-pro-responses-/responses]",
+      "seconds": 0.011,
+      "status": "passed",
+      "observation": {
+        "model": "deepseek-v4-pro",
+        "protocol": "responses",
+        "usage": {
+          "reported": true,
+          "input_tokens": 12,
+          "output_tokens": 7,
+          "total_tokens": 19,
+          "cache_read_tokens": 4,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 2
+        },
+        "metrics": {
+          "attempts": 1,
+          "latency_ms": 0.6191249995026737,
+          "ttft_ms": 0.6134169962024316,
+          "ttft_kind": "response_complete"
+        }
+      }
+    },
+    {
+      "name": "test_protocol_routing_auth_and_token_categories[deepseek-v4-flash-messages-/anthropic/v1/messages]",
+      "seconds": 0.007,
+      "status": "passed",
+      "observation": {
+        "model": "deepseek-v4-flash",
+        "protocol": "messages",
+        "usage": {
+          "reported": true,
+          "input_tokens": 14,
+          "output_tokens": 7,
+          "total_tokens": 21,
+          "cache_read_tokens": 4,
+          "cache_write_tokens": 2,
+          "reasoning_tokens": null
+        },
+        "metrics": {
+          "attempts": 1,
+          "latency_ms": 0.23312499979510903,
+          "ttft_ms": 0.22737499966751784,
+          "ttft_kind": "response_complete"
+        }
+      }
+    },
+    {
+      "name": "test_structured_output_uses_protocol_schema_and_validates[json_object-deepseek-v4-pro-responses]",
+      "seconds": 0.007,
+      "status": "passed",
+      "observation": {
+        "model": "deepseek-v4-pro",
+        "format": "json_object",
+        "parsed": {
+          "answer": "你好"
+        }
+      }
+    },
+    {
+      "name": "test_structured_output_uses_protocol_schema_and_validates[json_object-deepseek-v4-flash-messages]",
+      "seconds": 0.043,
+      "status": "passed",
+      "observation": {
+        "model": "deepseek-v4-flash",
+        "format": "json_object",
+        "parsed": {
+          "answer": "你好"
+        }
+      }
+    },
+    {
+      "name": "test_structured_output_uses_protocol_schema_and_validates[json_schema-deepseek-v4-pro-responses]",
+      "seconds": 0.014,
+      "status": "passed",
+      "observation": {
+        "model": "deepseek-v4-pro",
+        "format": "json_schema",
+        "parsed": {
+          "answer": "你好"
+        }
+      }
+    },
+    {
+      "name": "test_structured_output_uses_protocol_schema_and_validates[json_schema-deepseek-v4-flash-messages]",
+      "seconds": 0.008,
+      "status": "passed",
+      "observation": {
+        "model": "deepseek-v4-flash",
+        "format": "json_schema",
+        "parsed": {
+          "answer": "你好"
+        }
+      }
+    },
+    {
+      "name": "test_prompt_version_immutable_substitution_and_persistence",
+      "seconds": 0.015,
+      "status": "passed",
+      "observation": {
+        "prompt": {
+          "name": "lesson",
+          "version": "v2"
+        },
+        "duplicate_version_status": 409,
+        "persisted_across_restart": true
+      }
+    },
+    {
+      "name": "test_stream_sse_deltas_completion_usage_ttft[False-deepseek-v4-pro-responses]",
+      "seconds": 0.007,
+      "status": "passed",
+      "observation": {
+        "model": "deepseek-v4-pro",
+        "structured": false,
+        "event_types": [
+          "content.delta",
+          "response.completed"
+        ],
+        "usage": {
+          "reported": true,
+          "input_tokens": 12,
+          "output_tokens": 7,
+          "total_tokens": 19,
+          "cache_read_tokens": 4,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 2
+        },
+        "metrics": {
+          "attempts": 1,
+          "latency_ms": 0.675374991260469,
+          "ttft_ms": 0.3127919917460531,
+          "ttft_kind": "first_delta"
+        }
+      }
+    },
+    {
+      "name": "test_stream_sse_deltas_completion_usage_ttft[False-deepseek-v4-flash-messages]",
+      "seconds": 0.008,
+      "status": "passed",
+      "observation": {
+        "model": "deepseek-v4-flash",
+        "structured": false,
+        "event_types": [
+          "content.delta",
+          "response.completed"
+        ],
+        "usage": {
+          "reported": true,
+          "input_tokens": 14,
+          "output_tokens": 7,
+          "total_tokens": 21,
+          "cache_read_tokens": 4,
+          "cache_write_tokens": 2,
+          "reasoning_tokens": null
+        },
+        "metrics": {
+          "attempts": 1,
+          "latency_ms": 1.345708005828783,
+          "ttft_ms": 0.22587500279769301,
+          "ttft_kind": "first_delta"
+        }
+      }
+    },
+    {
+      "name": "test_stream_sse_deltas_completion_usage_ttft[True-deepseek-v4-pro-responses]",
+      "seconds": 0.008,
+      "status": "passed",
+      "observation": {
+        "model": "deepseek-v4-pro",
+        "structured": true,
+        "event_types": [
+          "content.delta",
+          "response.completed"
+        ],
+        "usage": {
+          "reported": true,
+          "input_tokens": 12,
+          "output_tokens": 7,
+          "total_tokens": 19,
+          "cache_read_tokens": 4,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 2
+        },
+        "metrics": {
+          "attempts": 1,
+          "latency_ms": 0.7122079987311736,
+          "ttft_ms": 0.23145800514612347,
+          "ttft_kind": "first_delta"
+        }
+      }
+    },
+    {
+      "name": "test_stream_sse_deltas_completion_usage_ttft[True-deepseek-v4-flash-messages]",
+      "seconds": 0.008,
+      "status": "passed",
+      "observation": {
+        "model": "deepseek-v4-flash",
+        "structured": true,
+        "event_types": [
+          "content.delta",
+          "response.completed"
+        ],
+        "usage": {
+          "reported": true,
+          "input_tokens": 14,
+          "output_tokens": 7,
+          "total_tokens": 21,
+          "cache_read_tokens": 4,
+          "cache_write_tokens": 2,
+          "reasoning_tokens": null
+        },
+        "metrics": {
+          "attempts": 1,
+          "latency_ms": 0.730957995983772,
+          "ttft_ms": 0.270040996838361,
+          "ttft_kind": "first_delta"
+        }
+      }
+    },
+    {
+      "name": "test_retry_transient_error_then_success_records_attempts",
+      "seconds": 0.007,
+      "status": "passed"
+    },
+    {
+      "name": "test_retry_max_three_retries_and_sanitized_error[False]",
+      "seconds": 0.007,
+      "status": "passed",
+      "observation": {
+        "request_id": "650a6bb0f35c4f0a92b3a0ba618d35f9",
+        "created_at": "2026-11-02T14:10:41.888080+00:00",
+        "model": "deepseek-v4-pro",
+        "protocol": "responses",
+        "stream": false,
+        "prompt": null,
+        "status": "failed",
+        "attempts": 4,
+        "attempt_details": [
+          {
+            "number": 1,
+            "error_code": "UPSTREAM_UNAVAILABLE",
+            "latency_ms": 0.17308299720752984,
+            "backoff_ms": 0.0,
+            "usage": {
+              "reported": false,
+              "input_tokens": null,
+              "output_tokens": null,
+              "total_tokens": null,
+              "cache_read_tokens": null,
+              "cache_write_tokens": null,
+              "reasoning_tokens": null
+            }
+          },
+          {
+            "number": 2,
+            "error_code": "UPSTREAM_UNAVAILABLE",
+            "latency_ms": 0.12166699161753058,
+            "backoff_ms": 0.0,
+            "usage": {
+              "reported": false,
+              "input_tokens": null,
+              "output_tokens": null,
+              "total_tokens": null,
+              "cache_read_tokens": null,
+              "cache_write_tokens": null,
+              "reasoning_tokens": null
+            }
+          },
+          {
+            "number": 3,
+            "error_code": "UPSTREAM_UNAVAILABLE",
+            "latency_ms": 0.19870900723617524,
+            "backoff_ms": 0.0,
+            "usage": {
+              "reported": false,
+              "input_tokens": null,
+              "output_tokens": null,
+              "total_tokens": null,
+              "cache_read_tokens": null,
+              "cache_write_tokens": null,
+              "reasoning_tokens": null
+            }
+          },
+          {
+            "number": 4,
+            "error_code": "UPSTREAM_UNAVAILABLE",
+            "latency_ms": 0.14866600395180285,
+            "backoff_ms": 0,
+            "usage": {
+              "reported": false,
+              "input_tokens": null,
+              "output_tokens": null,
+              "total_tokens": null,
+              "cache_read_tokens": null,
+              "cache_write_tokens": null,
+              "reasoning_tokens": null
+            }
+          }
+        ],
+        "latency_ms": 0.7562080136267468,
+        "ttft_ms": null,
+        "ttft_kind": null,
+        "error_code": "UPSTREAM_UNAVAILABLE",
+        "usage": {
+          "reported": false,
+          "input_tokens": null,
+          "output_tokens": null,
+          "total_tokens": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "reasoning_tokens": null
+        },
+        "usage_complete": false
+      }
+    },
+    {
+      "name": "test_retry_max_three_retries_and_sanitized_error[True]",
+      "seconds": 0.008,
+      "status": "passed",
+      "observation": {
+        "request_id": "9bc32c9a0ef7494ca12ef643dfdc3d48",
+        "created_at": "2026-11-02T14:10:41.895615+00:00",
+        "model": "deepseek-v4-pro",
+        "protocol": "responses",
+        "stream": true,
+        "prompt": null,
+        "status": "failed",
+        "attempts": 4,
+        "attempt_details": [
+          {
+            "number": 1,
+            "error_code": "UPSTREAM_UNAVAILABLE",
+            "latency_ms": 0.149125000461936,
+            "backoff_ms": 0.0,
+            "usage": {
+              "reported": false,
+              "input_tokens": null,
+              "output_tokens": null,
+              "total_tokens": null,
+              "cache_read_tokens": null,
+              "cache_write_tokens": null,
+              "reasoning_tokens": null
+            }
+          },
+          {
+            "number": 2,
+            "error_code": "UPSTREAM_UNAVAILABLE",
+            "latency_ms": 0.10312499944120646,
+            "backoff_ms": 0.0,
+            "usage": {
+              "reported": false,
+              "input_tokens": null,
+              "output_tokens": null,
+              "total_tokens": null,
+              "cache_read_tokens": null,
+              "cache_write_tokens": null,
+              "reasoning_tokens": null
+            }
+          },
+          {
+            "number": 3,
+            "error_code": "UPSTREAM_UNAVAILABLE",
+            "latency_ms": 0.0838750129332766,
+            "backoff_ms": 0.0,
+            "usage": {
+              "reported": false,
+              "input_tokens": null,
+              "output_tokens": null,
+              "total_tokens": null,
+              "cache_read_tokens": null,
+              "cache_write_tokens": null,
+              "reasoning_tokens": null
+            }
+          },
+          {
+            "number": 4,
+            "error_code": "UPSTREAM_UNAVAILABLE",
+            "latency_ms": 0.16312499064952135,
+            "backoff_ms": 0,
+            "usage": {
+              "reported": false,
+              "input_tokens": null,
+              "output_tokens": null,
+              "total_tokens": null,
+              "cache_read_tokens": null,
+              "cache_write_tokens": null,
+              "reasoning_tokens": null
+            }
+          }
+        ],
+        "latency_ms": 0.6056249985704198,
+        "ttft_ms": null,
+        "ttft_kind": null,
+        "error_code": "UPSTREAM_UNAVAILABLE",
+        "usage": {
+          "reported": false,
+          "input_tokens": null,
+          "output_tokens": null,
+          "total_tokens": null,
+          "cache_read_tokens": null,
+          "cache_write_tokens": null,
+          "reasoning_tokens": null
+        },
+        "usage_complete": false
+      }
+    },
+    {
+      "name": "test_errors_http_mapping_and_nonretryable_failures[400-UPSTREAM_BAD_REQUEST-502]",
+      "seconds": 0.008,
+      "status": "passed"
+    },
+    {
+      "name": "test_errors_http_mapping_and_nonretryable_failures[401-UPSTREAM_AUTH_ERROR-502]",
+      "seconds": 0.006,
+      "status": "passed"
+    },
+    {
+      "name": "test_errors_http_mapping_and_nonretryable_failures[429-UPSTREAM_RATE_LIMITED-429]",
+      "seconds": 0.007,
+      "status": "passed"
+    },
+    {
+      "name": "test_rate_limit_independent_models_and_retry_after",
+      "seconds": 0.008,
+      "status": "passed",
+      "observation": {
+        "status": 429,
+        "retry_after": "60",
+        "body": {
+          "error": {
+            "code": "RATE_LIMITED",
+            "message": "该模型请求过于频繁，请稍后重试。",
+            "retryable": false
+          },
+          "request_id": "d0487c0f1f1648b2a64dc72b2b909183"
+        },
+        "independent_flash_status": 200
+      }
+    },
+    {
+      "name": "test_validation_rejects_before_upstream[extra0-MODEL_NOT_FOUND-404]",
+      "seconds": 0.006,
+      "status": "passed"
+    },
+    {
+      "name": "test_validation_rejects_before_upstream[extra1-PROMPT_NOT_FOUND-404]",
+      "seconds": 0.006,
+      "status": "passed"
+    },
+    {
+      "name": "test_validation_rejects_before_upstream[extra2-PROMPT_VARIABLE_ERROR-400]",
+      "seconds": 0.006,
+      "status": "passed"
+    },
+    {
+      "name": "test_validation_rejects_before_upstream[extra3-INVALID_REQUEST-422]",
+      "seconds": 0.006,
+      "status": "passed"
+    },
+    {
+      "name": "test_validation_rejects_before_upstream[extra4-INVALID_REQUEST-422]",
+      "seconds": 0.005,
+      "status": "passed"
+    },
+    {
+      "name": "test_validation_rejects_before_upstream[extra5-INVALID_REQUEST-422]",
+      "seconds": 0.005,
+      "status": "passed"
+    },
+    {
+      "name": "test_structured_invalid_result_never_succeeds[not JSON]",
+      "seconds": 0.006,
+      "status": "passed"
+    },
+    {
+      "name": "test_structured_invalid_result_never_succeeds[{\"answer\":42}]",
+      "seconds": 0.007,
+      "status": "passed"
+    },
+    {
+      "name": "test_structured_invalid_result_never_succeeds[{\"answer\":\"ok\",\"extra\":1}]",
+      "seconds": 0.007,
+      "status": "passed"
+    },
+    {
+      "name": "test_stream_truncated_after_delta_fails_without_retry[responses-deepseek-v4-pro]",
+      "seconds": 0.007,
+      "status": "passed"
+    },
+    {
+      "name": "test_stream_truncated_after_delta_fails_without_retry[messages-deepseek-v4-flash]",
+      "seconds": 0.007,
+      "status": "passed"
+    },
+    {
+      "name": "test_missing_key_is_actionable_not_mock_success",
+      "seconds": 0.029,
+      "status": "passed"
+    },
+    {
+      "name": "test_missing_usage_is_unknown_not_fabricated_zero",
+      "seconds": 0.007,
+      "status": "passed"
+    },
+    {
+      "name": "test_retry_exponential_backoff_is_visible_in_trace",
+      "seconds": 0.093,
+      "status": "passed",
+      "observation": {
+        "attempts": 4,
+        "backoff_ms": [
+          10.409284059491922,
+          23.267052721961065,
+          45.27318143314983,
+          0
+        ]
+      }
+    },
+    {
+      "name": "test_timeout_retry_and_unified_504",
+      "seconds": 0.008,
+      "status": "passed"
+    },
+    {
+      "name": "test_stream_before_delta_can_retry_provider_error_event",
+      "seconds": 0.007,
+      "status": "passed"
+    },
+    {
+      "name": "test_stream_structured_invalid_json_is_rejected_before_headers",
+      "seconds": 0.006,
+      "status": "passed"
+    },
+    {
+      "name": "test_stream_upstream_bytes_split_and_actual_first_delta_timing",
+      "seconds": 0.034,
+      "status": "passed"
+    },
+    {
+      "name": "test_stream_cancel_closes_upstream_and_records_audit",
+      "seconds": 0.005,
+      "status": "passed"
+    },
+    {
+      "name": "test_rate_limit_window_expires_and_concurrent_admission_is_atomic",
+      "seconds": 0.001,
+      "status": "passed"
+    },
+    {
+      "name": "test_output_truncation_is_not_reported_as_success[responses-deepseek-v4-pro]",
+      "seconds": 0.007,
+      "status": "passed"
+    },
+    {
+      "name": "test_output_truncation_is_not_reported_as_success[messages-deepseek-v4-flash]",
+      "seconds": 0.008,
+      "status": "passed"
+    },
+    {
+      "name": "test_validation_remote_schema_ref_never_reaches_network",
+      "seconds": 0.007,
+      "status": "passed"
+    },
+    {
+      "name": "test_validation_malformed_json_uses_unified_error",
+      "seconds": 0.012,
+      "status": "passed"
+    },
+    {
+      "name": "test_validation_missing_local_schema_ref_rejected_before_upstream",
+      "seconds": 0.009,
+      "status": "passed"
+    },
+    {
+      "name": "test_stream_initial_output_zero_is_not_complete_final_usage",
+      "seconds": 0.008,
+      "status": "passed"
+    },
+    {
+      "name": "test_stream_completed_text_mismatch_fails_instead_of_silent_truncation",
+      "seconds": 0.007,
+      "status": "passed"
+    },
+    {
+      "name": "test_stream_disconnect_before_first_client_event_closes_upstream[False]",
+      "seconds": 0.006,
+      "status": "passed"
+    },
+    {
+      "name": "test_stream_disconnect_before_first_client_event_closes_upstream[True]",
+      "seconds": 0.005,
+      "status": "passed"
+    },
+    {
+      "name": "test_structured_valid_local_refs_and_literal_ref_property[schema0-{\"answer\":\"ok\"}]",
+      "seconds": 0.01,
+      "status": "passed"
+    },
+    {
+      "name": "test_structured_valid_local_refs_and_literal_ref_property[schema1-{\"answer\":\"ok\"}]",
+      "seconds": 0.008,
+      "status": "passed"
+    },
+    {
+      "name": "test_structured_valid_local_refs_and_literal_ref_property[schema2-{\"$ref\":\"literal data\"}]",
+      "seconds": 0.007,
+      "status": "passed"
+    },
+    {
+      "name": "test_prompt_invalid_rendered_message_returns_400_before_upstream[empty]",
+      "seconds": 0.011,
+      "status": "passed"
+    },
+    {
+      "name": "test_prompt_invalid_rendered_message_returns_400_before_upstream[too_long]",
+      "seconds": 0.014,
+      "status": "passed"
+    },
+    {
+      "name": "test_retry_responses_code_based_transient_errors[flat_stream_error-server_error]",
+      "seconds": 0.012,
+      "status": "passed"
+    },
+    {
+      "name": "test_retry_responses_code_based_transient_errors[flat_stream_error-rate_limit_exceeded]",
+      "seconds": 0.009,
+      "status": "passed"
+    },
+    {
+      "name": "test_retry_responses_code_based_transient_errors[failed_stream_response-server_error]",
+      "seconds": 0.008,
+      "status": "passed"
+    },
+    {
+      "name": "test_retry_responses_code_based_transient_errors[failed_stream_response-rate_limit_exceeded]",
+      "seconds": 0.008,
+      "status": "passed"
+    },
+    {
+      "name": "test_retry_responses_code_based_transient_errors[failed_response-server_error]",
+      "seconds": 0.007,
+      "status": "passed"
+    },
+    {
+      "name": "test_retry_responses_code_based_transient_errors[failed_response-rate_limit_exceeded]",
+      "seconds": 0.008,
+      "status": "passed"
+    },
+    {
+      "name": "test_structured_overflowing_number_is_rejected_with_failed_audit[False]",
+      "seconds": 0.008,
+      "status": "passed"
+    },
+    {
+      "name": "test_structured_overflowing_number_is_rejected_with_failed_audit[True]",
+      "seconds": 0.009,
+      "status": "passed"
+    },
+    {
+      "name": "test_live_verifier_checks_all_ten_gateway_scenarios_with_simulated_provider",
+      "seconds": 0.025,
+      "status": "passed"
+    },
+    {
+      "name": "test_live_verifier_reports_missing_key_as_failure",
+      "seconds": 0.011,
+      "status": "passed"
+    }
+  ],
+  "junit": "offline.junit.xml",
+  "live_verified": false,
+  "generated_at": "2026-11-02T14:10:42.521462+00:00"
+}

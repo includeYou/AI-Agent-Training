@@ -1,0 +1,801 @@
+{
+  "mode": "live",
+  "base_url": "http://127.0.0.1:8000",
+  "passed": true,
+  "cases": [
+    {
+      "model": "deepseek-v4-pro",
+      "feature": "basic",
+      "passed": true,
+      "result": {
+        "type": "response.completed",
+        "request_id": "e71e94aaf5884cb193aacda21a33c430",
+        "model": "deepseek-v4-pro",
+        "protocol": "responses",
+        "content": "SSE（Server-Sent Events）是一种允许服务器通过 HTTP 单向向浏览器持续推送实时更新的技术。",
+        "parsed": null,
+        "finish_reason": "completed",
+        "usage": {
+          "reported": true,
+          "input_tokens": 88,
+          "output_tokens": 773,
+          "total_tokens": 861,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 749
+        },
+        "prompt": null,
+        "metrics": {
+          "attempts": 1,
+          "latency_ms": 15551.200040994445,
+          "ttft_ms": 15551.1539579893,
+          "ttft_kind": "response_complete"
+        }
+      }
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "feature": "stream",
+      "passed": true,
+      "client_first_delta_ms": 12915.462624994689,
+      "delta_count": 27,
+      "result": {
+        "type": "response.completed",
+        "request_id": "bd8dfff4ab4a45c59f494f92f6e78787",
+        "model": "deepseek-v4-pro",
+        "protocol": "responses",
+        "content": "SSE（Server-Sent Events）是一种基于 HTTP 的技术，允许服务器持续向客户端单向推送实时事件或数据流。",
+        "parsed": null,
+        "finish_reason": "completed",
+        "usage": {
+          "reported": true,
+          "input_tokens": 88,
+          "output_tokens": 620,
+          "total_tokens": 708,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 592
+        },
+        "prompt": null,
+        "metrics": {
+          "attempts": 1,
+          "latency_ms": 13188.761416007765,
+          "ttft_ms": 12911.163249998935,
+          "ttft_kind": "first_delta"
+        }
+      }
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "feature": "structured",
+      "passed": true,
+      "result": {
+        "type": "response.completed",
+        "request_id": "4b246d9c6fdd4c75871c0110a286902c",
+        "model": "deepseek-v4-pro",
+        "protocol": "responses",
+        "content": "{\"answer\":\"OK\"}",
+        "parsed": {
+          "answer": "OK"
+        },
+        "finish_reason": "completed",
+        "usage": {
+          "reported": true,
+          "input_tokens": 145,
+          "output_tokens": 54,
+          "total_tokens": 199,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 48
+        },
+        "prompt": null,
+        "metrics": {
+          "attempts": 1,
+          "latency_ms": 1827.7920840046136,
+          "ttft_ms": 1827.6207500020973,
+          "ttft_kind": "response_complete"
+        }
+      }
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "feature": "structured_stream",
+      "passed": true,
+      "client_first_delta_ms": 1850.258958991617,
+      "delta_count": 1,
+      "result": {
+        "type": "response.completed",
+        "request_id": "bd67d441adf4481e98f2e1798eecfeca",
+        "model": "deepseek-v4-pro",
+        "protocol": "responses",
+        "content": "{\"answer\":\"OK\"}",
+        "parsed": {
+          "answer": "OK"
+        },
+        "finish_reason": "completed",
+        "usage": {
+          "reported": true,
+          "input_tokens": 145,
+          "output_tokens": 65,
+          "total_tokens": 210,
+          "cache_read_tokens": 128,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 59
+        },
+        "prompt": null,
+        "metrics": {
+          "attempts": 1,
+          "latency_ms": 1847.4640420026844,
+          "ttft_ms": 1794.979250000324,
+          "ttft_kind": "first_delta"
+        }
+      }
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "feature": "prompt",
+      "passed": true,
+      "result": {
+        "type": "response.completed",
+        "request_id": "0e38bbc3938d4c02999913e38df5ed4d",
+        "model": "deepseek-v4-pro",
+        "protocol": "responses",
+        "content": "SSE（Server-Sent Events）是一种基于 HTTP 的服务器向客户端单向推送实时数据的技术。客户端通过 `EventSource` 建立长连接后，服务器可持续发送 `text/event-stream` 格式的文本事件。它适合新闻、日志、通知等只读流场景，并支持自动重连，但不支持客户端向服务器发送数据。",
+        "parsed": null,
+        "finish_reason": "completed",
+        "usage": {
+          "reported": true,
+          "input_tokens": 110,
+          "output_tokens": 293,
+          "total_tokens": 403,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 216
+        },
+        "prompt": {
+          "name": "explain",
+          "version": "v1"
+        },
+        "metrics": {
+          "attempts": 1,
+          "latency_ms": 6590.553165995516,
+          "ttft_ms": 6590.472458003205,
+          "ttft_kind": "response_complete"
+        }
+      }
+    },
+    {
+      "model": "deepseek-v4-flash",
+      "feature": "basic",
+      "passed": true,
+      "result": {
+        "type": "response.completed",
+        "request_id": "4464f031a44e4c37a6c2776b9a9922d5",
+        "model": "deepseek-v4-flash",
+        "protocol": "messages",
+        "content": "SSE（Server-Sent Events）是一种基于 HTTP、让服务器通过单个连接持续向客户端单向推送文本事件的技术。",
+        "parsed": null,
+        "finish_reason": "end_turn",
+        "usage": {
+          "reported": true,
+          "input_tokens": 35,
+          "output_tokens": 208,
+          "total_tokens": 243,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": null
+        },
+        "prompt": null,
+        "metrics": {
+          "attempts": 1,
+          "latency_ms": 2276.630499996827,
+          "ttft_ms": 2276.5959589887643,
+          "ttft_kind": "response_complete"
+        }
+      }
+    },
+    {
+      "model": "deepseek-v4-flash",
+      "feature": "stream",
+      "passed": true,
+      "client_first_delta_ms": 1439.3319160008105,
+      "delta_count": 24,
+      "result": {
+        "type": "response.completed",
+        "request_id": "c7680ef10a4d4799bb0a75ce644c1edd",
+        "model": "deepseek-v4-flash",
+        "protocol": "messages",
+        "content": "SSE（Server-Sent Events）是一种基于 HTTP 让服务器向客户端单向、持续推送文本事件的技术。",
+        "parsed": null,
+        "finish_reason": "end_turn",
+        "usage": {
+          "reported": true,
+          "input_tokens": 35,
+          "output_tokens": 117,
+          "total_tokens": 152,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": null
+        },
+        "prompt": null,
+        "metrics": {
+          "attempts": 1,
+          "latency_ms": 1479.645082989009,
+          "ttft_ms": 1435.411499987822,
+          "ttft_kind": "first_delta"
+        }
+      }
+    },
+    {
+      "model": "deepseek-v4-flash",
+      "feature": "structured",
+      "passed": true,
+      "result": {
+        "type": "response.completed",
+        "request_id": "243d480505ab43bdb9aa20051d9c015a",
+        "model": "deepseek-v4-flash",
+        "protocol": "messages",
+        "content": "{\"answer\":\"OK\"}",
+        "parsed": {
+          "answer": "OK"
+        },
+        "finish_reason": "tool_use",
+        "usage": {
+          "reported": true,
+          "input_tokens": 282,
+          "output_tokens": 32,
+          "total_tokens": 314,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": null
+        },
+        "prompt": null,
+        "metrics": {
+          "attempts": 1,
+          "latency_ms": 820.3318330051843,
+          "ttft_ms": 820.2071669948054,
+          "ttft_kind": "response_complete"
+        }
+      }
+    },
+    {
+      "model": "deepseek-v4-flash",
+      "feature": "structured_stream",
+      "passed": true,
+      "client_first_delta_ms": 806.3912090001395,
+      "delta_count": 1,
+      "result": {
+        "type": "response.completed",
+        "request_id": "92d663f964574fa38799f44ee1efec37",
+        "model": "deepseek-v4-flash",
+        "protocol": "messages",
+        "content": "{\"answer\": \"OK\"}",
+        "parsed": {
+          "answer": "OK"
+        },
+        "finish_reason": "tool_use",
+        "usage": {
+          "reported": true,
+          "input_tokens": 282,
+          "output_tokens": 32,
+          "total_tokens": 314,
+          "cache_read_tokens": 128,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": null
+        },
+        "prompt": null,
+        "metrics": {
+          "attempts": 1,
+          "latency_ms": 803.4441670024535,
+          "ttft_ms": 681.0370840103133,
+          "ttft_kind": "first_delta"
+        }
+      }
+    },
+    {
+      "model": "deepseek-v4-flash",
+      "feature": "prompt",
+      "passed": true,
+      "result": {
+        "type": "response.completed",
+        "request_id": "8114a2a9c3de44d08ebbadfd1f6cf611",
+        "model": "deepseek-v4-flash",
+        "protocol": "messages",
+        "content": "**SSE（Server-Sent Events）** 是一种基于 HTTP 的单向推送技术：客户端用 `EventSource` 发起一次普通 GET 请求，服务器保持连接不关闭，以 `text/event-stream` 格式持续向客户端下发数据。\n\n每条消息由若干字段行组成（`data`、`event`、`id`、`retry`），以空行分隔；连接断开后，浏览器会自动重连，并可携带 `Last-Event-ID` 请求头续传。\n\nSSE 适合日志流、任务进度、LLM 流式输出等服务器到客户端的单向场景，比 WebSocket 更简单；如果客户端需要向服务器双向发送消息，则应改用 WebSocket。",
+        "parsed": null,
+        "finish_reason": "end_turn",
+        "usage": {
+          "reported": true,
+          "input_tokens": 57,
+          "output_tokens": 302,
+          "total_tokens": 359,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": null
+        },
+        "prompt": {
+          "name": "explain",
+          "version": "v1"
+        },
+        "metrics": {
+          "attempts": 1,
+          "latency_ms": 2405.3078339929925,
+          "ttft_ms": 2405.2792500006035,
+          "ttft_kind": "response_complete"
+        }
+      }
+    }
+  ],
+  "retry_and_rate_limit": "See offline.json for deterministic failure injection.",
+  "model_config": [
+    {
+      "model": "deepseek-v4-pro",
+      "protocol": "responses",
+      "provider_model": "deepseek-v4-pro"
+    },
+    {
+      "model": "deepseek-v4-flash",
+      "protocol": "messages",
+      "provider_model": "deepseek-v4-flash"
+    }
+  ],
+  "traces": [
+    {
+      "request_id": "8114a2a9c3de44d08ebbadfd1f6cf611",
+      "created_at": "2026-11-02T13:59:24.142183+00:00",
+      "model": "deepseek-v4-flash",
+      "protocol": "messages",
+      "stream": false,
+      "prompt": {
+        "name": "explain",
+        "version": "v1"
+      },
+      "status": "completed",
+      "attempts": 1,
+      "attempt_details": [
+        {
+          "number": 1,
+          "error_code": null,
+          "latency_ms": 2405.1472919964,
+          "backoff_ms": 0,
+          "usage": {
+            "reported": true,
+            "input_tokens": 57,
+            "output_tokens": 302,
+            "total_tokens": 359,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0,
+            "reasoning_tokens": null
+          }
+        }
+      ],
+      "latency_ms": 2405.3202089999104,
+      "ttft_ms": 2405.2792500006035,
+      "ttft_kind": "response_complete",
+      "error_code": null,
+      "usage": {
+        "reported": true,
+        "input_tokens": 57,
+        "output_tokens": 302,
+        "total_tokens": 359,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "usage_complete": true
+    },
+    {
+      "request_id": "92d663f964574fa38799f44ee1efec37",
+      "created_at": "2026-11-02T13:59:23.334699+00:00",
+      "model": "deepseek-v4-flash",
+      "protocol": "messages",
+      "stream": true,
+      "prompt": null,
+      "status": "completed",
+      "attempts": 1,
+      "attempt_details": [
+        {
+          "number": 1,
+          "error_code": null,
+          "latency_ms": 801.9938329962315,
+          "backoff_ms": 0,
+          "usage": {
+            "reported": true,
+            "input_tokens": 282,
+            "output_tokens": 32,
+            "total_tokens": 314,
+            "cache_read_tokens": 128,
+            "cache_write_tokens": 0,
+            "reasoning_tokens": null
+          }
+        }
+      ],
+      "latency_ms": 803.5677090083482,
+      "ttft_ms": 681.0370840103133,
+      "ttft_kind": "first_delta",
+      "error_code": null,
+      "usage": {
+        "reported": true,
+        "input_tokens": 282,
+        "output_tokens": 32,
+        "total_tokens": 314,
+        "cache_read_tokens": 128,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "usage_complete": true
+    },
+    {
+      "request_id": "243d480505ab43bdb9aa20051d9c015a",
+      "created_at": "2026-11-02T13:59:22.508989+00:00",
+      "model": "deepseek-v4-flash",
+      "protocol": "messages",
+      "stream": false,
+      "prompt": null,
+      "status": "completed",
+      "attempts": 1,
+      "attempt_details": [
+        {
+          "number": 1,
+          "error_code": null,
+          "latency_ms": 820.2829999936512,
+          "backoff_ms": 0,
+          "usage": {
+            "reported": true,
+            "input_tokens": 282,
+            "output_tokens": 32,
+            "total_tokens": 314,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0,
+            "reasoning_tokens": null
+          }
+        }
+      ],
+      "latency_ms": 820.3424170060316,
+      "ttft_ms": 820.2071669948054,
+      "ttft_kind": "response_complete",
+      "error_code": null,
+      "usage": {
+        "reported": true,
+        "input_tokens": 282,
+        "output_tokens": 32,
+        "total_tokens": 314,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "usage_complete": true
+    },
+    {
+      "request_id": "c7680ef10a4d4799bb0a75ce644c1edd",
+      "created_at": "2026-11-02T13:59:21.027168+00:00",
+      "model": "deepseek-v4-flash",
+      "protocol": "messages",
+      "stream": true,
+      "prompt": null,
+      "status": "completed",
+      "attempts": 1,
+      "attempt_details": [
+        {
+          "number": 1,
+          "error_code": null,
+          "latency_ms": 1479.5175830076914,
+          "backoff_ms": 0,
+          "usage": {
+            "reported": true,
+            "input_tokens": 35,
+            "output_tokens": 117,
+            "total_tokens": 152,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0,
+            "reasoning_tokens": null
+          }
+        }
+      ],
+      "latency_ms": 1479.7367499995744,
+      "ttft_ms": 1435.411499987822,
+      "ttft_kind": "first_delta",
+      "error_code": null,
+      "usage": {
+        "reported": true,
+        "input_tokens": 35,
+        "output_tokens": 117,
+        "total_tokens": 152,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "usage_complete": true
+    },
+    {
+      "request_id": "4464f031a44e4c37a6c2776b9a9922d5",
+      "created_at": "2026-11-02T13:59:18.745547+00:00",
+      "model": "deepseek-v4-flash",
+      "protocol": "messages",
+      "stream": false,
+      "prompt": null,
+      "status": "completed",
+      "attempts": 1,
+      "attempt_details": [
+        {
+          "number": 1,
+          "error_code": null,
+          "latency_ms": 2276.504790992476,
+          "backoff_ms": 0,
+          "usage": {
+            "reported": true,
+            "input_tokens": 35,
+            "output_tokens": 208,
+            "total_tokens": 243,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0,
+            "reasoning_tokens": null
+          }
+        }
+      ],
+      "latency_ms": 2276.644708996173,
+      "ttft_ms": 2276.5959589887643,
+      "ttft_kind": "response_complete",
+      "error_code": null,
+      "usage": {
+        "reported": true,
+        "input_tokens": 35,
+        "output_tokens": 208,
+        "total_tokens": 243,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": null
+      },
+      "usage_complete": true
+    },
+    {
+      "request_id": "0e38bbc3938d4c02999913e38df5ed4d",
+      "created_at": "2026-11-02T13:59:12.148249+00:00",
+      "model": "deepseek-v4-pro",
+      "protocol": "responses",
+      "stream": false,
+      "prompt": {
+        "name": "explain",
+        "version": "v1"
+      },
+      "status": "completed",
+      "attempts": 1,
+      "attempt_details": [
+        {
+          "number": 1,
+          "error_code": null,
+          "latency_ms": 6589.1312080057105,
+          "backoff_ms": 0,
+          "usage": {
+            "reported": true,
+            "input_tokens": 110,
+            "output_tokens": 293,
+            "total_tokens": 403,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0,
+            "reasoning_tokens": 216
+          }
+        }
+      ],
+      "latency_ms": 6590.58937500231,
+      "ttft_ms": 6590.472458003205,
+      "ttft_kind": "response_complete",
+      "error_code": null,
+      "usage": {
+        "reported": true,
+        "input_tokens": 110,
+        "output_tokens": 293,
+        "total_tokens": 403,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 216
+      },
+      "usage_complete": true
+    },
+    {
+      "request_id": "bd67d441adf4481e98f2e1798eecfeca",
+      "created_at": "2026-11-02T13:59:10.297218+00:00",
+      "model": "deepseek-v4-pro",
+      "protocol": "responses",
+      "stream": true,
+      "prompt": null,
+      "status": "completed",
+      "attempts": 1,
+      "attempt_details": [
+        {
+          "number": 1,
+          "error_code": null,
+          "latency_ms": 1846.4193330000853,
+          "backoff_ms": 0,
+          "usage": {
+            "reported": true,
+            "input_tokens": 145,
+            "output_tokens": 65,
+            "total_tokens": 210,
+            "cache_read_tokens": 128,
+            "cache_write_tokens": 0,
+            "reasoning_tokens": 59
+          }
+        }
+      ],
+      "latency_ms": 1847.5182499969378,
+      "ttft_ms": 1794.979250000324,
+      "ttft_kind": "first_delta",
+      "error_code": null,
+      "usage": {
+        "reported": true,
+        "input_tokens": 145,
+        "output_tokens": 65,
+        "total_tokens": 210,
+        "cache_read_tokens": 128,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 59
+      },
+      "usage_complete": true
+    },
+    {
+      "request_id": "4b246d9c6fdd4c75871c0110a286902c",
+      "created_at": "2026-11-02T13:59:08.464827+00:00",
+      "model": "deepseek-v4-pro",
+      "protocol": "responses",
+      "stream": false,
+      "prompt": null,
+      "status": "completed",
+      "attempts": 1,
+      "attempt_details": [
+        {
+          "number": 1,
+          "error_code": null,
+          "latency_ms": 1827.676375003648,
+          "backoff_ms": 0,
+          "usage": {
+            "reported": true,
+            "input_tokens": 145,
+            "output_tokens": 54,
+            "total_tokens": 199,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0,
+            "reasoning_tokens": 48
+          }
+        }
+      ],
+      "latency_ms": 1827.8011250076815,
+      "ttft_ms": 1827.6207500020973,
+      "ttft_kind": "response_complete",
+      "error_code": null,
+      "usage": {
+        "reported": true,
+        "input_tokens": 145,
+        "output_tokens": 54,
+        "total_tokens": 199,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 48
+      },
+      "usage_complete": true
+    },
+    {
+      "request_id": "bd8dfff4ab4a45c59f494f92f6e78787",
+      "created_at": "2026-11-02T13:58:55.269559+00:00",
+      "model": "deepseek-v4-pro",
+      "protocol": "responses",
+      "stream": true,
+      "prompt": null,
+      "status": "completed",
+      "attempts": 1,
+      "attempt_details": [
+        {
+          "number": 1,
+          "error_code": null,
+          "latency_ms": 13188.646082999185,
+          "backoff_ms": 0,
+          "usage": {
+            "reported": true,
+            "input_tokens": 88,
+            "output_tokens": 620,
+            "total_tokens": 708,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0,
+            "reasoning_tokens": 592
+          }
+        }
+      ],
+      "latency_ms": 13188.8453749998,
+      "ttft_ms": 12911.163249998935,
+      "ttft_kind": "first_delta",
+      "error_code": null,
+      "usage": {
+        "reported": true,
+        "input_tokens": 88,
+        "output_tokens": 620,
+        "total_tokens": 708,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 592
+      },
+      "usage_complete": true
+    },
+    {
+      "request_id": "e71e94aaf5884cb193aacda21a33c430",
+      "created_at": "2026-11-02T13:58:39.712274+00:00",
+      "model": "deepseek-v4-pro",
+      "protocol": "responses",
+      "stream": false,
+      "prompt": null,
+      "status": "completed",
+      "attempts": 1,
+      "attempt_details": [
+        {
+          "number": 1,
+          "error_code": null,
+          "latency_ms": 15551.093916990794,
+          "backoff_ms": 0,
+          "usage": {
+            "reported": true,
+            "input_tokens": 88,
+            "output_tokens": 773,
+            "total_tokens": 861,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0,
+            "reasoning_tokens": 749
+          }
+        }
+      ],
+      "latency_ms": 15551.216665990069,
+      "ttft_ms": 15551.1539579893,
+      "ttft_kind": "response_complete",
+      "error_code": null,
+      "usage": {
+        "reported": true,
+        "input_tokens": 88,
+        "output_tokens": 773,
+        "total_tokens": 861,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 749
+      },
+      "usage_complete": true
+    }
+  ],
+  "metrics": {
+    "models": {
+      "deepseek-v4-pro": {
+        "calls": 5,
+        "completed": 5,
+        "failed": 0,
+        "cancelled": 0,
+        "avg_latency_ms": 7801.19415819936,
+        "avg_ttft_ms": 7735.077933198772,
+        "usage": {
+          "reported": true,
+          "input_tokens": 576,
+          "output_tokens": 1805,
+          "total_tokens": 2381,
+          "cache_read_tokens": 128,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 1664
+        },
+        "calls_with_unknown_usage": 0
+      },
+      "deepseek-v4-flash": {
+        "calls": 5,
+        "completed": 5,
+        "failed": 0,
+        "cancelled": 0,
+        "avg_latency_ms": 1557.1223588020075,
+        "avg_ttft_ms": 1523.7061919964617,
+        "usage": {
+          "reported": true,
+          "input_tokens": 691,
+          "output_tokens": 691,
+          "total_tokens": 1382,
+          "cache_read_tokens": 128,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": null
+        },
+        "calls_with_unknown_usage": 0
+      }
+    }
+  },
+  "generated_at": "2026-11-02T13:59:26.556450+00:00"
+}
