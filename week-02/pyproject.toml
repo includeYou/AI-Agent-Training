@@ -1,0 +1,12 @@
+[project]
+name = "week02-tool-governance"
+version = "0.1.0"
+description = "Transfer tool exercise with validation, approval, timeout and audit"
+requires-python = ">=3.12"
+dependencies = ["pydantic>=2.7,<3"]
+
+[dependency-groups]
+dev = ["pytest>=8,<10"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
